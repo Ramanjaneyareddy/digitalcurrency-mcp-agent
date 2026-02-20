@@ -1,0 +1,428 @@
+{
+  "info": {
+    "name": "Digital Currency MCP Agent",
+    "description": "Complete API collection for the Digital Currency Management Agent with MCP (Model Context Protocol) integration.\n\nBase URL: http://localhost:8080\n\nSections:\n1. Currency CRUD — manage digital currency records\n2. AI Analysis — Azure OpenAI powered insights\n3. MCP Info — MCP server and tool discovery",
+    "_postman_id": "dcm-mcp-collection-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Currency CRUD",
+      "description": "Create, Read, Update, Delete operations for digital currency records stored in H2 database.",
+      "item": [
+        {
+          "name": "Get All Currencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies"]
+            },
+            "description": "Returns all digital currencies stored in the database."
+          },
+          "response": [
+            {
+              "name": "200 OK — All Currencies",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[\n  {\n    \"id\": 1,\n    \"currencyCode\": \"BTC\",\n    \"currencyName\": \"Bitcoin\",\n    \"currentValue\": 45000.00,\n    \"marketCap\": 850000000000,\n    \"createdAt\": \"2024-01-01T10:00:00\",\n    \"updatedAt\": \"2024-01-01T10:00:00\"\n  },\n  {\n    \"id\": 2,\n    \"currencyCode\": \"ETH\",\n    \"currencyName\": \"Ethereum\",\n    \"currentValue\": 3200.00,\n    \"marketCap\": 385000000000,\n    \"createdAt\": \"2024-01-01T10:00:00\",\n    \"updatedAt\": \"2024-01-01T10:00:00\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Currency by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "1"]
+            },
+            "description": "Returns a single currency by its database ID."
+          },
+          "response": [
+            {
+              "name": "200 OK — Found",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"id\": 1,\n  \"currencyCode\": \"BTC\",\n  \"currencyName\": \"Bitcoin\",\n  \"currentValue\": 45000.00,\n  \"marketCap\": 850000000000,\n  \"createdAt\": \"2024-01-01T10:00:00\",\n  \"updatedAt\": \"2024-01-01T10:00:00\"\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Get Currency by Code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/code/BTC",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "code", "BTC"]
+            },
+            "description": "Returns a single currency by its code (e.g. BTC, ETH, SOL, ADA, DOT)."
+          },
+          "response": [
+            {
+              "name": "200 OK — Bitcoin",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"id\": 1,\n  \"currencyCode\": \"BTC\",\n  \"currencyName\": \"Bitcoin\",\n  \"currentValue\": 45000.00,\n  \"marketCap\": 850000000000,\n  \"createdAt\": \"2024-01-01T10:00:00\",\n  \"updatedAt\": \"2024-01-01T10:00:00\"\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Search Currencies by Name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/search?name=bit",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "search"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "bit",
+                  "description": "Partial name search — case insensitive. Try: bit, eth, sol, card, poly"
+                }
+              ]
+            },
+            "description": "Case-insensitive partial name search. Returns all currencies whose name contains the search term."
+          },
+          "response": [
+            {
+              "name": "200 OK — Search Results",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[\n  {\n    \"id\": 1,\n    \"currencyCode\": \"BTC\",\n    \"currencyName\": \"Bitcoin\",\n    \"currentValue\": 45000.00,\n    \"marketCap\": 850000000000,\n    \"createdAt\": \"2024-01-01T10:00:00\",\n    \"updatedAt\": \"2024-01-01T10:00:00\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Top Currencies by Market Cap",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/top-by-market-cap",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "top-by-market-cap"]
+            },
+            "description": "Returns all currencies sorted by market cap descending (highest first). BTC will be first."
+          },
+          "response": [
+            {
+              "name": "200 OK — Sorted by Market Cap",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[\n  { \"currencyCode\": \"BTC\", \"currencyName\": \"Bitcoin\",  \"currentValue\": 45000.00, \"marketCap\": 850000000000 },\n  { \"currencyCode\": \"ETH\", \"currencyName\": \"Ethereum\", \"currentValue\": 3200.00,  \"marketCap\": 385000000000 },\n  { \"currencyCode\": \"SOL\", \"currencyName\": \"Solana\",   \"currentValue\": 180.00,   \"marketCap\": 55000000000  },\n  { \"currencyCode\": \"ADA\", \"currencyName\": \"Cardano\",  \"currentValue\": 1.25,     \"marketCap\": 42000000000  },\n  { \"currencyCode\": \"DOT\", \"currencyName\": \"Polkadot\", \"currentValue\": 25.50,    \"marketCap\": 25000000000  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Top Currencies by Value",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/top-by-value",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "top-by-value"]
+            },
+            "description": "Returns all currencies sorted by current price descending (highest price first)."
+          },
+          "response": [
+            {
+              "name": "200 OK — Sorted by Value",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "[\n  { \"currencyCode\": \"BTC\", \"currentValue\": 45000.00 },\n  { \"currencyCode\": \"ETH\", \"currentValue\": 3200.00  },\n  { \"currencyCode\": \"SOL\", \"currentValue\": 180.00   },\n  { \"currencyCode\": \"DOT\", \"currentValue\": 25.50    },\n  { \"currencyCode\": \"ADA\", \"currentValue\": 1.25     }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Create New Currency",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currencyCode\": \"MATIC\",\n  \"currencyName\": \"Polygon\",\n  \"currentValue\": 0.85,\n  \"marketCap\": 8000000000\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies"]
+            },
+            "description": "Creates a new digital currency record. currencyCode must be unique.\n\nValidation rules:\n- currencyCode: required, must be unique\n- currencyName: required\n- currentValue: required, must be positive\n- marketCap: required, must be positive"
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"id\": 6,\n  \"currencyCode\": \"MATIC\",\n  \"currencyName\": \"Polygon\",\n  \"currentValue\": 0.85,\n  \"marketCap\": 8000000000,\n  \"createdAt\": \"2024-01-15T14:30:00\",\n  \"updatedAt\": \"2024-01-15T14:30:00\"\n}"
+            },
+            {
+              "name": "400 Bad Request — Duplicate code",
+              "status": "Bad Request",
+              "code": 400,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Update Currency",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currencyCode\": \"BTC\",\n  \"currencyName\": \"Bitcoin\",\n  \"currentValue\": 52000.00,\n  \"marketCap\": 980000000000\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "1"]
+            },
+            "description": "Updates an existing currency record by its database ID. All fields are replaced."
+          },
+          "response": [
+            {
+              "name": "200 OK — Updated",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"id\": 1,\n  \"currencyCode\": \"BTC\",\n  \"currencyName\": \"Bitcoin\",\n  \"currentValue\": 52000.00,\n  \"marketCap\": 980000000000,\n  \"createdAt\": \"2024-01-01T10:00:00\",\n  \"updatedAt\": \"2024-01-15T14:35:00\"\n}"
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Delete Currency",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/currencies/6",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "currencies", "6"]
+            },
+            "description": "Deletes a currency record by its database ID. Returns 204 on success, 404 if not found."
+          },
+          "response": [
+            {
+              "name": "204 No Content — Deleted",
+              "status": "No Content",
+              "code": 204,
+              "header": [],
+              "body": ""
+            },
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "header": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. AI Analysis",
+      "description": "Azure OpenAI powered investment intelligence endpoints.\n\nThese endpoints call Azure OpenAI GPT to generate:\n- Investment analysis for individual currencies\n- Market trend predictions across all currencies\n- Portfolio optimisation recommendations\n\nRequires valid azure.openai.endpoint, azure.openai.api-key and azure.openai.deployment-name in application.properties.",
+      "item": [
+        {
+          "name": "Investment Analysis — BTC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/analysis/BTC",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "analysis", "BTC"]
+            },
+            "description": "Generates an AI-powered investment analysis for Bitcoin.\n\nThe AI covers:\n1) Market trends\n2) Risk assessment\n3) Investment recommendation\n4) Potential returns\n5) Time horizon considerations\n\nReplace BTC with any tracked code: ETH, SOL, ADA, DOT"
+          },
+          "response": [
+            {
+              "name": "200 OK — BTC Analysis",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"currencyCode\": \"BTC\",\n  \"analysis\": \"Bitcoin (BTC) Investment Analysis:\\n\\n1) Market Trends: Bitcoin continues to demonstrate resilience as the leading cryptocurrency by market capitalisation at $850 billion...\\n\\n2) Risk Assessment: HIGH risk — volatile asset class subject to regulatory changes, macroeconomic shifts, and sentiment-driven price swings...\\n\\n3) Investment Recommendation: HOLD/ACCUMULATE on dips for long-term investors with high risk tolerance...\\n\\n4) Potential Returns: Historical cycles suggest 2-5x potential over a 2-3 year horizon, though past performance is not indicative of future results...\\n\\n5) Time Horizon: Best suited for 2+ year investment horizon to ride out volatility cycles.\"\n}"
+            },
+            {
+              "name": "200 OK — Currency Not Found",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"currencyCode\": \"XYZ\",\n  \"analysis\": \"Currency not found\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Investment Analysis — ETH",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/analysis/ETH",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "analysis", "ETH"]
+            },
+            "description": "Generates AI investment analysis for Ethereum."
+          },
+          "response": []
+        },
+        {
+          "name": "Investment Analysis — SOL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/analysis/SOL",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "analysis", "SOL"]
+            },
+            "description": "Generates AI investment analysis for Solana."
+          },
+          "response": []
+        },
+        {
+          "name": "Market Predictions — All Currencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/market-predictions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "market-predictions"]
+            },
+            "description": "Generates AI market trend predictions for the top 5 currencies in the database.\n\nThe AI covers:\n1) Short-term outlook (1-3 months)\n2) Medium-term outlook (3-12 months)\n3) Key factors influencing prices\n4) Risk factors to watch"
+          },
+          "response": [
+            {
+              "name": "200 OK — Market Predictions",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"predictions\": \"Market Trend Predictions for Bitcoin, Ethereum, Cardano, Polkadot, Solana:\\n\\n1) Short-term Outlook (1-3 months):\\n- Bitcoin: Consolidation expected between $42,000-$48,000 as markets digest recent macroeconomic data...\\n- Ethereum: Positive momentum from DeFi activity, targeting $3,400-$3,600 range...\\n\\n2) Medium-term Outlook (3-12 months):\\n- Overall market sentiment remains cautiously bullish pending regulatory clarity in major markets...\\n\\n3) Key Influencing Factors:\\n- Federal Reserve interest rate decisions\\n- Bitcoin ETF inflow/outflow data\\n- Ethereum network upgrade milestones\\n\\n4) Risk Factors:\\n- Potential SEC regulatory actions\\n- Geopolitical instability affecting risk assets\\n- Exchange liquidity concerns\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Portfolio Optimisation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ai/portfolio-optimization",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ai", "portfolio-optimization"]
+            },
+            "description": "Generates AI-powered portfolio optimisation recommendations based on all currencies in the database.\n\nThe AI covers:\n1) Asset allocation suggestions\n2) Diversification strategies\n3) Risk management techniques\n4) Rebalancing frequency recommendations"
+          },
+          "response": [
+            {
+              "name": "200 OK — Portfolio Optimisation",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"optimization\": \"Portfolio Optimisation Recommendations:\\n\\nCurrent Portfolio: Bitcoin ($45,000), Ethereum ($3,200), Cardano ($1.25), Polkadot ($25.50), Solana ($180)\\n\\n1) Asset Allocation Suggestions:\\n- Bitcoin: 40-50% (digital gold, store of value)\\n- Ethereum: 25-30% (smart contract platform, DeFi exposure)\\n- Solana: 10-15% (high-performance L1, growing ecosystem)\\n- Cardano + Polkadot: 10-15% combined (diversified L1 exposure)\\n\\n2) Diversification Strategy:\\n- Consider adding stablecoin allocation (10-20%) as dry powder for volatility events...\\n\\n3) Risk Management:\\n- Set stop-loss levels at 20-25% below entry for individual positions...\\n- Never invest more than you can afford to lose entirely...\\n\\n4) Rebalancing Frequency:\\n- Review quarterly or when any single asset exceeds 60% of portfolio value.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. MCP Server Info",
+      "description": "MCP (Model Context Protocol) server information and tool discovery.\n\nMCP is an open standard by Anthropic that allows AI clients (Claude Desktop, other agents) to discover and call tools exposed by this Spring Boot application.\n\nMCP endpoints (used automatically by MCP clients):\n  SSE connection:  GET  http://localhost:8080/sse\n  Tool calls:      POST http://localhost:8080/mcp/message",
+      "item": [
+        {
+          "name": "MCP Server Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mcp/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "mcp", "info"]
+            },
+            "description": "Returns the MCP server details and the complete list of tools exposed via MCP protocol.\n\nUseful for verifying MCP is running and checking what tools are available before connecting a client."
+          },
+          "response": [
+            {
+              "name": "200 OK — MCP Server Info",
+              "status": "OK",
+              "code": 200,
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"mcpServer\": {\n    \"name\": \"digital-currency-agent\",\n    \"version\": \"1.0.0\",\n    \"transport\": \"SSE (Server-Sent Events)\",\n    \"sseEndpoint\": \"http://localhost:8080/sse\",\n    \"msgEndpoint\": \"http://localhost:8080/mcp/message\"\n  },\n  \"exposedTools\": [\n    { \"name\": \"analyze_investment\",    \"parameters\": [\"currencyCode: string\"] },\n    { \"name\": \"predict_market_trends\", \"parameters\": [] },\n    { \"name\": \"optimize_portfolio\",    \"parameters\": [] },\n    { \"name\": \"get_currency_data\",     \"parameters\": [\"currencyCode: string\"] },\n    { \"name\": \"list_currencies\",       \"parameters\": [] },\n    { \"name\": \"compare_currencies\",    \"parameters\": [\"currencyCodeA: string\", \"currencyCodeB: string\"] }\n  ],\n  \"howToConnect\": {\n    \"claudeDesktop\": \"Add this server to claude_desktop_config.json\",\n    \"otherAgents\": \"Point your MCP client SSE URL to http://localhost:8080/sse\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "MCP SSE Connection (verify alive)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "text/event-stream" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sse",
+              "host": ["{{baseUrl}}"],
+              "path": ["sse"]
+            },
+            "description": "The SSE endpoint that MCP clients connect to.\n\nIn Postman this will show a streaming response and hang open — that is expected behaviour for SSE.\nPress Stop to close the connection.\n\nMCP clients (Claude Desktop, Spring AI agents) connect here automatically using the config:\n{\n  \"transport\": \"sse\",\n  \"url\": \"http://localhost:8080/sse\"\n}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

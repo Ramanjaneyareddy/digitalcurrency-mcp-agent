@@ -1,0 +1,51 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+*.log
+*.tmp
+*.out
+
+# IDEs
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot devtools
+spring-boot-devtools
+
+# H2 database files
+*.h2.db
+
+# Local configuration
+local.properties
+
+# Ignore secrets (ensure sensitive files are not committed)
+*.env
+*.properties.local
+
+# Gradle
+.gradle/
+
+# Logs
+logs/
+
+# Node
+node_modules/
+
