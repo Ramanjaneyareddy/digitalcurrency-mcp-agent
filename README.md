@@ -1,7 +1,7 @@
 # Digital Currency Management Agent
 ### with MCP (Model Context Protocol) Integration
 
-**Author:** Ramanjaneya Reddy S  
+**Author:** **Ramanjaneya Reddy S**  
 **Version:** 1.0.0  
 **Stack:** Java 21 · Spring Boot 3.3.7 · Spring AI 1.0.0 · Azure OpenAI · MCP
 
@@ -28,7 +28,7 @@
 
 ## 1. Project Overview
 
-This project is a **production-ready AI Agent** built on Spring Boot that manages
+This project is a **development-ready  AI Agent** built on Spring Boot that manages
 digital currency data and delivers AI-powered investment intelligence via Azure OpenAI.
 
 It was then extended with **MCP (Model Context Protocol)** — an open standard created
