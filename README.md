@@ -619,7 +619,7 @@ JDBC URL: `jdbc:h2:mem:digitalcurrency` | Username: `sa` | Password: (empty)
 
 ```bash
 # 1. Clone or extract the project
-cd digitalcurrency-mcp
+cd cd digitalcurrency-mcp-agent
 
 # 2. Set your Azure credentials in:
 #    src/main/resources/application.properties
