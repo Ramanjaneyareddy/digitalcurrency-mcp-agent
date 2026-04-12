@@ -1,7 +1,7 @@
 # Digital Currency Management Agent
 ### with MCP (Model Context Protocol) Integration
 
-**Author:** Ramanjaneyareddy  
+**Author:** Ramanjaneya Reddy S  
 **Version:** 1.0.0  
 **Stack:** Java 21 · Spring Boot 3.3.7 · Spring AI 1.0.0 · Azure OpenAI · MCP
 
