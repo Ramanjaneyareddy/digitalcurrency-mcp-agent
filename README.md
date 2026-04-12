@@ -61,6 +61,15 @@ that every participant speaks, instead of bespoke integrations everywhere.
 
 ---
 
+### Screenshots:
+![Run_Locally](./screenshots/successful_run_console_logs.png)
+![Postman](./screenshots/Postman_respons_Ai_Analisis_result_BTC.png)
+![Postman](./screenshots/Postman_respons_Ai_market-predictions.png)
+![Postman](./screenshots/Postman_respons_Ai_MCP_sse.png)
+![Postman](./screenshots/Postman_respons_Get_All_Currencies.png)
+![Postman](./screenshots/Postman_Response_MCP_Service_Info.png)
+
+
 ## 2. Technology Stack
 
 | Layer | Technology | Version | Purpose |
